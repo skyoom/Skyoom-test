@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>会員ページ | Skyoom 入試試験</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 36px;
+      letter-spacing: 2px;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      width: 420px;
+      margin-top: 40px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      margin: 20px 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .info {
+      background: rgba(0,0,0,0.3);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      text-align: left;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px 0;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>会員ページ</h1>
+
+<!-- ログイン -->
+<div class="box" id="loginBox">
+  <input id="id" placeholder="会員ID">
+  <input id="pw" type="password" placeholder="パスワード">
+  <br>
+  <button onclick="login()">ログイン</button>
+  <div id="error"></div>
+</div>
+
+<!-- 会員専用 -->
+<div class="box hidden" id="memberBox">
+  <h2 id="memberName"></h2>
+
+  <div class="info" id="memberMessage"></div>
+
+  <hr>
+
+  <div class="info">
+    <strong>第二次入試 受験情報</strong><br><br>
+    受験ID：<span id="examId"></span><br>
+    パスワード：<span id="examPw"></span><br>
+    試験日：2026年4月5日<br>
+    集合時間：9:30
+  </div>
+</div>
+
+<footer>
+  © Skyoom Co.
+</footer>
+
+<script>
+  /* ===== 会員ごとの設定（ここ重要） ===== */
+  const members = {
+    "A001": {
+      password: "1234",
+      name: "A001 会員様",
+      message: "第一次入試試験において優秀な成績を収められました。第二次入試でも健闘を祈ります。",
+      examId: "EX-9012",
+      examPw: "sky-001"
+    },
+    "A003": {
+      password: "9999",
+      name: "A003 会員様",
+      message: "合格おめでとうございます。第二次入試への進出が確定しました。",
+      examId: "EX-9038",
+      examPw: "sky-003"
+    }
+  };
+  /* =================================== */
+
+  function login() {
+    const id = document.getElementById("id").value;
+    const pw = document.getElementById("pw").value;
+    const error = document.getElementById("error");
+
+    if (!members[id] || members[id].password !== pw) {
+      error.innerHTML = "<p>❌ IDまたはパスワードが違います</p>";
+      return;
+    }
+
+    const m = members[id];
+
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("memberBox").classList.remove("hidden");
+
+    document.getElementById("memberName").innerText =
+      "ようこそ、" + m.name;
+
+    document.getElementById("memberMessage").innerText =
+      m.message;
+
+    document.getElementById("examId").innerText = m.examId;
+    document.getElementById("examPw").innerText = m.examPw;
+  }
+</script>
+
+</body>
+</html>

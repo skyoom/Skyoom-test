@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Skyoom 第二次入試 オンライン面接</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+h1{margin:30px 0}
+.box{
+  width:760px;
+  max-width:95%;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);
+  border-radius:16px;
+  padding:24px;
+  margin:14px 0;
+  box-shadow:0 0 30px rgba(0,0,0,.4);
+}
+textarea{
+  width:100%;
+  height:120px;
+  border-radius:10px;
+  border:none;
+  padding:10px;
+  font-size:15px;
+}
+input,button{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  font-size:16px;
+}
+button{
+  cursor:pointer;
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  color:white;
+}
+.hidden{display:none}
+hr{border:0;border-top:1px solid rgba(255,255,255,.3);margin:16px 0}
+.answer{background:rgba(0,0,0,.35);padding:12px;border-radius:10px;margin:10px 0}
+footer{margin:30px 0;opacity:.6}
+</style>
+</head>
+
+<body>
+
+<h1>第二次入試（面接）</h1>
+
+<!-- 受験者ログイン -->
+<div class="box" id="loginBox">
+  <input id="eid" placeholder="第二次受験ID"><br><br>
+  <input id="epw" type="password" placeholder="パスワード"><br><br>
+  <button onclick="login()">面接開始</button>
+  <div id="loginErr"></div>
+</div>
+
+<!-- 面接 -->
+<div class="box hidden" id="examBox">
+  <h2>質問</h2>
+
+  <p><strong>Q1. なぜ当社を志望したのですか？</strong></p>
+  <textarea id="a1"></textarea>
+
+  <p><strong>Q2. あなたの強みを教えてください。</strong></p>
+  <textarea id="a2"></textarea>
+
+  <p><strong>Q3. 困難に直面したとき、どのように対応しますか？</strong></p>
+  <textarea id="a3"></textarea>
+
+  <p><strong>Q4. 資格はお持ちですか？</strong></p>
+  <textarea id="a4"></textarea>
+
+  <p><strong>Q5. これまでの成功体験を教えてください</strong></p>
+  <textarea id="a5"></textarea>
+
+  <p><strong>Q6. 当社に入社したら、何がやりたいと考えていますか</strong></p>
+  <textarea id="a6"></textarea>
+
+  <p><strong>Q7. 仕事をする上でこだわっていることはありますか</strong></p>
+  <textarea id="a7"></textarea>
+
+  <p><strong>Q8. 5年後、10年後、どのようなポジションに就いていたいと思いますか？</strong></p>
+  <textarea id="a8"></textarea>
+
+  <br>
+  <button onclick="submitExam()">提出</button>
+</div>
+
+<!-- 提出完了 -->
+<div class="box hidden" id="doneBox">
+  <p>提出を受け付けました。<br>結果は後日ご案内します。</p>
+</div>
+
+<!-- 管理者確認 -->
+<div class="box">
+  <h3>管理者確認</h3>
+  <input id="adminPw" type="password" placeholder="管理者パスワード">
+  <button onclick="adminCheck()">確認</button>
+  <div id="adminResult"></div>
+</div>
+
+<footer>© Skyoom Co.</footer>
+
+<script>
+/* ===== 設定 ===== */
+const ADMIN_PASSWORD = "Kondosora9";
+
+const examinees = {
+  "EX-9012": { pw:"sky-001" },
+  "EX-9038": { pw:"sky-003" }
+};
+/* ================= */
+
+let currentId = "";
+let answers = {}; // ローカル保存用
+
+function login(){
+  if(!examinees[eid.value] || examinees[eid.value].pw !== epw.value){
+    loginErr.innerHTML = "❌ 受験IDまたはパスワードが違います";
+    return;
+  }
+  currentId = eid.value;
+  loginBox.classList.add("hidden");
+  examBox.classList.remove("hidden");
+}
+
+function submitExam(){
+  answers[currentId] = {
+    q1: a1.value,
+    q2: a2.value,
+    q3: a3.value,
+    q4: a4.value,
+    q5: a5.value,
+    q6: a6.value,
+    q7: a7.value,
+    q8: a8.value,
+  };
+
+  examBox.classList.add("hidden");
+  doneBox.classList.remove("hidden");
+}
+
+function adminCheck(){
+  if(adminPw.value !== ADMIN_PASSWORD){
+    adminResult.innerHTML = "❌ 管理者パスワードが違います";
+    return;
+  }
+
+  let html = "<hr>";
+  for(const id in answers){
+    html += `
+      <div class="answer">
+        <strong>受験ID：${id}</strong><br><br>
+        <strong>Q1</strong><br>${answers[id].q1}<br><br>
+        <strong>Q2</strong><br>${answers[id].q2}<br><br>
+        <strong>Q3</strong><br>${answers[id].q3}<br><br>
+        <strong>Q4</strong><br>${answers[id].q4}<br><br>
+        <strong>Q5</strong><br>${answers[id].q5}<br><br>
+        <strong>Q6</strong><br>${answers[id].q6}<br><br>
+        <strong>Q7</strong><br>${answers[id].q7}<br><br>
+        <strong>Q8</strong><br>${answers[id].q8}
+      </div>
+    `;
+  }
+  if(Object.keys(answers).length === 0){
+    html += "<p>まだ提出はありません。</p>";
+  }
+  adminResult.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
